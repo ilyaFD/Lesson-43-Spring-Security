@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; }
+        .navbar { background: #2f6fde; color: white; padding: 12px 24px; font-size: 18px; }
+        .container { max-width: 500px; margin: 40px auto; border: 1px solid #ddd; border-radius: 4px; padding: 20px; }
+        h1 { text-align: center; background: #f5f5f5; padding: 16px; margin: -20px -20px 20px; }
+        label { display: block; margin-top: 16px; }
+        input[type=email], input[type=password] {
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;
+        }
+        .btn { margin-top: 20px; background: #2f6fde; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+        .msg-error { color: #c00; margin-top: 12px; }
+        .msg-success { color: #2a7; margin-top: 12px; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">Registration and Login System</nav>
+
+<div class="container">
+    <h1>Login</h1>
+
+    <div class="msg-success" th:if="${param.success}">Registration successful! Please log in.</div>
+    <div class="msg-success" th:if="${param.logout}">You have been logged out.</div>
+    <div class="msg-error" th:if="${param.error}">Invalid email or password.</div>
+
+    <form th:action="@{/login}" method="post">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required/>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required/>
+
+        <button type="submit" class="btn">Login</button>
+        <span style="margin-left: 12px;">
+            <a th:href="@{/register}">Register here</a>
+        </span>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registered Users</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; }
+        .navbar { background: #2f6fde; color: white; padding: 12px 24px; font-size: 18px; display: flex; gap: 24px; align-items: center; }
+        .navbar a, .navbar button { color: white; background: none; border: none; text-decoration: none; cursor: pointer; font-size: 16px; }
+        .container { padding: 20px 40px; }
+        h1 { margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #e0e0e0; padding: 12px; text-align: left; }
+        th { background: #d9f2fa; }
+        tr:nth-child(even) td { background: #f7f7f7; }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments :: navbar}"></div>
+
+<div class="container">
+    <h1>Registered Users</h1>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.name}"></td>
+            <td th:text="${user.phone}"></td>
+            <td th:text="${user.email}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

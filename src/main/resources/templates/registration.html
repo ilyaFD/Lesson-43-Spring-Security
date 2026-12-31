@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration and Login System</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; }
+        .navbar { background: #2f6fde; color: white; padding: 12px 24px; font-size: 18px; }
+        .container { max-width: 700px; margin: 30px auto; border: 1px solid #ddd; border-radius: 4px; padding: 20px; }
+        h1 { text-align: center; background: #f5f5f5; padding: 16px; margin: -20px -20px 20px; }
+        label { display: block; margin-top: 16px; }
+        input[type=text], input[type=email], input[type=password] {
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;
+        }
+        .btn { margin-top: 20px; background: #2f6fde; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+        .error { color: #c00; font-size: 14px; margin-top: 4px; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">Registration and Login System</nav>
+
+<div class="container">
+    <h1>Registration</h1>
+
+    <form th:action="@{/register}" th:object="${user}" method="post">
+        <label for="name">Name</label>
+        <input type="text" id="name" th:field="*{name}"/>
+        <div class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+
+        <label for="phone">Phone</label>
+        <input type="text" id="phone" th:field="*{phone}"/>
+        <div class="error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" th:field="*{email}"/>
+        <div class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" th:field="*{password}"/>
+        <div class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+
+        <button type="submit" class="btn">Register</button>
+        <span style="margin-left: 12px;">
+            Already registered? <a th:href="@{/login}">Login here</a>
+        </span>
+    </form>
+</div>
+
+</body>
+</html>
